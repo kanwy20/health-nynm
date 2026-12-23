@@ -1,0 +1,659 @@
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;700;900&display=swap" rel="stylesheet"><style>
+:root{--bg:#eef0f4;--ink:#141824;--muted:#5d6577;--line:#d9dde5;--card:#fff;--game:#10291a;--game2:#1d3a26;--lime:#b1d80e;--pink:#ff5d8f;--sky:#62d2ff;--gold:#ffd25e;
+--font:"Noto Sans HK","PingFang HK","Microsoft JhengHei",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1118;--ink:#e8ebf2;--muted:#9aa2b3;--line:#2a3140;--card:#171c26;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}
+.wrap{display:grid;grid-template-columns:400px minmax(0,1fr);gap:28px;max-width:1180px;margin:0 auto;padding:24px 16px 40px;align-items:start}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}}
+.phone{background:var(--game);color:#f4f6fb;border-radius:34px;padding:14px;box-shadow:0 20px 50px rgba(10,14,30,.35);position:sticky;top:16px}
+@media (max-width:900px){.phone{position:static;max-width:420px;width:100%;margin:0 auto}}
+.screen{background:#10291a;border-radius:24px;min-height:720px;padding:22px 20px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.top{display:flex;justify-content:space-between;font-size:11px;color:#8d96ad;margin-bottom:10px}
+.top a{color:#8d96ad}
+.prog{height:6px;background:#24452e;border-radius:6px;overflow:hidden;margin-bottom:18px}
+.prog i{display:block;height:100%;background:var(--lime);transition:width .3s}
+h1.t{font-size:34px;line-height:1.15;margin:30px 0 10px;font-weight:900;text-wrap:balance}
+h1.t em{font-style:normal;color:var(--lime)}
+.lede{color:#b9c1d6;font-size:14px;line-height:1.6}
+.q{font-size:22px;font-weight:900;line-height:1.35;margin:4px 0 6px;text-wrap:balance}
+.qs{color:#98a2bb;font-size:12.5px;margin-bottom:16px;min-height:1em}
+.opts{display:grid;gap:10px}
+.opt{all:unset;cursor:pointer;background:var(--game2);border:2px solid #2c5236;border-radius:14px;padding:13px 14px;font-size:15px;line-height:1.35;display:flex;gap:10px;align-items:center}
+.opt:hover{border-color:var(--sky)}
+.opt:focus-visible,.goal:focus-visible,.mini:focus-visible,.btn:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.opt[disabled]{cursor:default;opacity:.45}.opt.picked{opacity:1;border-color:var(--lime);background:#28361a}
+.facts{margin-top:10px;padding:8px 12px;border-radius:12px;background:#0c2216;border:1px solid #24452e;font-size:12px;line-height:1.5;color:#c3c9da}
+.facts b{font-size:11px;color:var(--gold);letter-spacing:.06em}
+.facts p{margin:3px 0 0}
+.facts small{font-size:10px;color:#7f89a3}
+.fact{margin-top:10px;background:#0c2216;border:1px solid #24452e;border-left:4px solid var(--gold);border-radius:14px;padding:12px 14px;animation:pop .25s ease-out}
+.fact h5{margin:0 0 4px;font-size:12px;color:var(--gold);letter-spacing:.06em}
+.fact p{margin:0;font-size:14.5px;line-height:1.55;font-weight:700}
+.fact small{display:block;margin-top:6px;font-size:10.5px;color:#7f89a3;line-height:1.4}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.opt b{flex:0 0 26px;height:26px;border-radius:8px;background:#2c5236;display:grid;place-items:center;font-size:12px}
+.btn{all:unset;cursor:pointer;text-align:center;background:var(--lime);color:#10291a;font-weight:900;border-radius:14px;padding:14px;font-size:16px}
+.btn.ghost{background:transparent;color:#f4f6fb;border:2px solid #2c5236;font-weight:700}
+.btn.small{padding:11px;font-size:14px}
+.stack{display:grid;gap:10px;margin-top:auto}
+.tag{display:inline-block;font-size:11px;letter-spacing:.06em;background:var(--pink);color:#fff;border-radius:6px;padding:3px 8px;font-weight:700}
+.meter{position:relative;height:16px;border-radius:10px;background:linear-gradient(90deg,var(--lime),var(--gold),var(--pink));margin:8px 0 4px}
+.meter i{position:absolute;top:-6px;width:4px;height:28px;background:#fff;border-radius:2px;transition:left .8s}
+.score{font-size:58px;font-weight:900;line-height:1;color:var(--gold)}
+.persona{font-size:26px;font-weight:900;margin:6px 0 2px}
+.card{background:#0c2216;border:1px solid #24452e;border-radius:16px;padding:14px;margin-top:12px}
+.card h4{margin:0 0 8px;font-size:13px;color:var(--sky)}
+.card ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.7;color:#d6dbea}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#1d4a2e;border-radius:999px;padding:5px 10px;font-size:12.5px}
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.goal{all:unset;cursor:pointer;background:var(--game2);border:2px solid #2c5236;border-radius:12px;padding:10px;font-size:13.5px;text-align:center}
+.goal[aria-pressed="true"]{border-color:var(--lime);background:#28361a}
+.coupon{border:2px dashed var(--lime);border-radius:14px;padding:12px;text-align:center;margin-top:12px}
+.coupon b{display:block;font-size:22px;letter-spacing:.08em;color:var(--lime)}
+.fine{font-size:10.5px;color:#7f89a3;line-height:1.5;margin-top:10px}
+.toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#fff;color:#111;border-radius:10px;padding:8px 12px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30;white-space:nowrap}
+.toast.on{opacity:1}
+/* tier frames */
+.fr-r{background:#e9dfc4}.fr-sr{background:linear-gradient(135deg,#f7cd57,#c98a1c)}.fr-ssr{background:linear-gradient(120deg,#ff9fd0,#9f8bff,#6fe0ff,#b6ff8a,#ffd25e)}
+.tb-r{background:#e9dfc4;color:#3a3220}.tb-sr{background:linear-gradient(90deg,#f5c24a,#e59a1f);color:#2a1a00}.tb-ssr{background:linear-gradient(100deg,#ff9fd0,#9f8bff,#6fe0ff,#b6ff8a,#ffd25e);color:#241a06}
+/* mini card on result */
+.reshead{position:relative;padding-right:112px;min-height:150px}
+.mini{all:unset;cursor:pointer;position:absolute;top:0;right:0;width:100px;border-radius:12px;padding:3px;transform:rotate(4deg);box-shadow:0 10px 22px rgba(0,0,0,.45);animation:bob 2.4s ease-in-out infinite}
+.mini .in{display:block;background:#10291a;border-radius:9px;overflow:hidden}
+.mini img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.mini .mn{display:block;font-size:11px;font-weight:900;text-align:center;padding:4px 2px 2px;color:#f4f6fb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .mt{display:block;font-size:9.5px;text-align:center;padding:0 2px 5px;color:var(--lime);font-weight:700}
+.mini .tierb{position:absolute;top:6px;right:6px;font-size:9px;font-weight:900;border-radius:5px;padding:1px 5px}
+@keyframes bob{0%,100%{transform:rotate(4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-4px)}}
+/* modal */
+.modal{position:absolute;inset:0;background:rgba(6,8,16,.82);backdrop-filter:blur(3px);z-index:20;display:flex;flex-direction:column;padding:16px;overflow-y:auto}
+.modal[hidden]{display:none}
+.mclose{all:unset;cursor:pointer;align-self:flex-end;font-size:13px;color:#b9c1d6;padding:6px 8px}
+.big{border-radius:18px;padding:4px;margin:4px auto 0;width:100%;max-width:310px}
+.big .inner{color:#f4f6fb;background:#10291a;border-radius:15px;overflow:hidden}
+.big .imgwrap{position:relative;aspect-ratio:1}
+.big .imgwrap img{width:100%;height:100%;object-fit:cover;display:block}
+.big .tierb{position:absolute;top:9px;right:9px;font-size:13px;font-weight:900;border-radius:8px;padding:2px 10px;box-shadow:0 3px 8px rgba(0,0,0,.45)}
+.big .panel{padding:11px 12px 13px}
+.big .hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.big .nm{font-size:19px;font-weight:900;line-height:1.1}
+.big .en{font-size:9.5px;color:#9aa3b8;letter-spacing:.05em;margin-top:2px}
+.big .ty{display:inline-block;margin-top:6px;font-size:10.5px;font-weight:700;background:#1d4a2e;border-radius:999px;padding:3px 9px}
+.big .hp{text-align:right;line-height:1}
+.big .hp small{font-size:8.5px;color:#9aa3b8;display:block;letter-spacing:.14em}
+.big .hp b{font-size:26px;font-weight:900;color:var(--gold)}
+.big .boxes{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+.big .box{background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px 9px;min-height:70px}
+.big .bl{font-size:9px;letter-spacing:.12em;font-weight:800}
+.big .skill .bl{color:#ffd98a}.big .weak .bl{color:#ff8fb0}
+.big .bn{font-size:12px;font-weight:900;margin-top:3px;line-height:1.25}
+.big .be{font-size:9.5px;color:#c3c9da;line-height:1.3;margin-top:2px}
+.big .supp{margin-top:9px;padding-top:9px;border-top:1px dashed rgba(255,255,255,.16)}
+.big .sl{font-size:9px;color:#9aa3b8;letter-spacing:.1em;margin-bottom:5px}
+.big .chip2{font-size:11px;background:rgba(198,244,50,.16);border:1px solid rgba(198,244,50,.35);color:#d6f86a;border-radius:999px;padding:3px 10px}
+.mact{display:grid;gap:8px;margin-top:14px}
+.preview{margin-top:12px;text-align:center}
+.preview img{width:100%;max-width:220px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.preview p{font-size:12px;color:#b9c1d6;margin:8px 0 0;line-height:1.5}
+/* brief */
+.brief h2{font-size:22px;margin:4px 0 4px}
+.brief .sub{color:var(--muted);font-size:13px;margin-bottom:16px;line-height:1.6}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.sec h3{font-size:14px;margin:0 0 8px}
+.sec p,.sec li{font-size:13.5px;line-height:1.7;margin:0}
+.sec ol,.sec ul{margin:0;padding-left:20px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-top:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:500;border-top:0}
+.tw{overflow-x:auto}
+/* bright theme for start + questions */
+.screen.bright{color:var(--ink2,#10291a);transition:background .35s}
+.screen.bright>*{position:relative;z-index:1}
+.screen.bright>.toast{position:absolute;z-index:30}
+.screen.bright .top{color:inherit;opacity:.8}
+.screen.bright .top a{color:inherit}
+.screen.bright .prog{background:#dce9bd}
+.screen.bright .prog i{background:#b1d80e}
+.screen.bright .qs{color:inherit;opacity:.8}
+.screen.bright .lede{color:inherit;opacity:.9}
+.screen.bright .opt{background:#f3f8e6;color:#10291a;border:2px solid #dce9bd;box-shadow:0 4px 0 #b1d80e;transition:transform .12s}
+.screen.bright .opt:hover{transform:translateY(-2px)}
+.screen.bright .opt:active{transform:translateY(2px);box-shadow:0 1px 0 #b1d80e}
+.screen.bright .opt b{background:var(--accent);color:#fff}
+.screen.bright .btn{background:#b1d80e;color:#10291a;box-shadow:0 5px 0 #7fa00a}
+.deco{position:absolute!important;inset:0;z-index:0!important;pointer-events:none;overflow:hidden}
+.qimg{position:absolute!important;top:108px;right:14px;z-index:2!important;width:84px;height:84px;border-radius:22px;object-fit:cover;transform:rotate(7deg);box-shadow:0 10px 20px rgba(0,0,0,.25);border:4px solid #fff;animation:wob 3s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(7deg)}50%{transform:rotate(2deg) translateY(-4px)}}
+.screen.bright .q{padding-right:104px;min-height:58px}
+.screen.bright .qs{padding-right:104px}
+.collage{position:relative;height:250px;margin:6px 0 4px}
+.collage img{position:absolute;width:128px;height:128px;border-radius:24px;border:4px solid #fff;box-shadow:0 10px 22px rgba(0,0,0,.25);object-fit:cover;animation:wob 3.4s ease-in-out infinite}
+strong.n{font-weight:900}
+.opt strong.n{color:var(--accent);font-size:1.12em}
+/* wrapped-style result pages */
+.screen.res{padding:0;height:720px;min-height:0;width:100%}
+.pages{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:24px}
+.pages::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;min-width:0;scroll-snap-align:start;overflow-y:auto;padding:20px 18px 64px;box-sizing:border-box;display:flex;flex-direction:column}
+.pg1{background:#0f4d2a;color:#fff;position:relative}
+.pg1>*:not(.deco){position:relative;z-index:1}
+.pg2{background:#b1d80e;color:#10291a}
+.pg .top a{color:inherit;opacity:.75}
+.kicker{font-size:13px;font-weight:700;opacity:.8;margin:2px 0 8px}
+.big{animation:popin .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes popin{from{opacity:0;transform:scale(.85) rotate(-3deg)}to{opacity:1;transform:none}}
+.big .cin{margin-top:9px;padding-top:9px;border-top:1px dashed rgba(255,255,255,.16)}
+.cpn{margin-top:12px;border:2px dashed var(--lime);border-radius:14px;padding:10px 12px;display:grid;gap:8px}
+.cpn .t{font-size:11.5px;opacity:.8;text-align:center}
+.cprow{display:flex;align-items:center;gap:10px}
+.cprow .lab{font-size:11px;font-weight:900;background:var(--lime);color:#10291a;border-radius:6px;padding:2px 7px;flex-shrink:0}
+.cprow .lab.old{background:#3a3070;color:#f4f6fb}
+.cprow .cd{flex:1;min-width:0}
+.cprow .cd b{display:block;font-size:19px;letter-spacing:.08em;color:var(--lime)}
+.cprow .cd span{display:block;font-size:10.5px;opacity:.8;line-height:1.35}
+.cpy{all:unset;cursor:pointer;flex-shrink:0;font-size:12px;font-weight:900;background:#f4f6fb;color:#10291a;border-radius:999px;padding:7px 12px}
+.cpy:focus-visible,.dot:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.pager{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:4px;z-index:5;pointer-events:none}
+.dot{all:unset;cursor:pointer;pointer-events:auto;width:24px;height:24px;display:grid;place-items:center}
+.dot i{display:block;width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.4);transition:width .2s}
+.dot[aria-current="true"] i{width:22px;background:#fff}
+.pager.light .dot i{background:rgba(17,22,10,.3)}.pager.light .dot[aria-current="true"] i{background:#10291a}
+.h2w{font-size:40px;font-weight:900;line-height:1.05;margin:6px 0 14px;letter-spacing:-.5px}
+.rc{display:grid;gap:12px}
+.rc div{display:grid;grid-template-columns:44px 1fr;align-items:start;gap:8px}
+.rc>div>.n{font-size:34px;font-weight:900;line-height:1}
+.rc small{display:block;font-size:11px;font-weight:700;opacity:.65}
+.rc p{margin:2px 0 0;font-size:15px;font-weight:900;line-height:1.35}
+.pg2 .facts{background:#10291a;color:#e8f6b8;border:0;margin-top:16px}
+.pg2 .facts small{color:#a9b78a}
+.skuh{font-size:13px;font-weight:900;margin:16px 0 8px}
+.skus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sku{background:#fff;border:2px solid #dce9bd;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.sku .ph{aspect-ratio:1;border-radius:8px;background:#eef2e4;display:grid;place-items:center;font-size:10px;color:#6b7458;text-align:center;padding:4px}
+.sku .ing{align-self:flex-start;font-size:9.5px;font-weight:900;background:#e3f6a2;border-radius:4px;padding:1px 5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sku .nm2{font-size:11px;line-height:1.3;color:#333}
+.sku .br{font-size:10px;font-weight:900;color:#0a6b35;line-height:1.2}
+.sku{text-decoration:none;color:inherit}
+.sku .ph{background:#fff!important;padding:0!important;overflow:hidden}
+.sku .ph img{width:100%;height:100%;object-fit:contain;display:block}
+.sku .nm2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sku .addc{text-align:center;font-size:11px;font-weight:900;background:#22b14c;color:#fff;border-radius:8px;padding:5px 0;margin-top:auto}
+.sku button{all:unset;cursor:pointer;text-align:center;font-size:11px;font-weight:900;background:#22b14c;color:#fff;border-radius:8px;padding:6px 0;margin-top:auto}
+.btn.dark{background:#10291a;color:#b1d80e}
+.pg2 .fine{color:#3e4a20}
+/* result: card intro then shrink to corner */
+.rv{position:absolute;inset:0;overflow-y:auto;background:#ffffff;color:#10291a;padding:18px 18px 28px;border-radius:24px;box-sizing:border-box}
+.rv .top{color:#10291a}.rv .top a{color:#10291a}
+.rhead{position:relative;min-height:150px;padding-right:112px}
+.rhead .mini{top:4px;right:2px}
+.stage{position:absolute;inset:0;z-index:10;overflow-y:auto;background:#ffffff;color:#10291a;padding:18px 18px 22px;border-radius:24px;box-sizing:border-box;display:flex;flex-direction:column;transition:background .45s}
+.stage[hidden]{display:none}
+.stage>*:not(.deco){position:relative;z-index:1}
+.stage>*{flex-shrink:0}
+.stage.shrinking{background:transparent;overflow:hidden}
+.stage.shrinking>*:not(#cw){opacity:0;transition:opacity .25s}
+#cw{transform-origin:0 0;transition:transform .7s cubic-bezier(.6,0,.2,1);align-self:center;width:100%;max-width:246px}
+#cw .big{max-width:none}
+.skip{all:unset;flex-shrink:0;display:inline-block;line-height:1.3;cursor:pointer;margin:0 0 6px;align-self:flex-end;font-size:13px;font-weight:900;background:#f3f8e6;border:2px solid #dce9bd;border-radius:999px;padding:9px 18px;position:relative;overflow:hidden}
+.skip i{position:absolute;left:0;bottom:0;height:3px;background:#ffcf3f;width:0;animation:cd 5s linear forwards}
+@keyframes cd{to{width:100%}}
+.skip:focus-visible,.sclose:focus-visible{outline:3px solid #ffcf3f;outline-offset:2px}
+.sclose[hidden],.skip[hidden]{display:none}
+.sclose{all:unset;flex-shrink:0;cursor:pointer;align-self:flex-end;font-size:13px;font-weight:700;padding:4px 8px}
+/* compact 你嘅2026 view: fits without scrolling */
+.rv{padding:14px 16px 12px;display:flex;flex-direction:column;overflow:hidden}
+.rv .top{margin-bottom:4px}
+.rv .rhead{min-height:0;padding-right:96px}
+.rv .h2w{font-size:32px;margin:2px 0 6px}
+.rv .rhead .mini{width:84px;top:0}
+.rv .rc{gap:6px;margin-top:8px}
+.rv .rc div{grid-template-columns:34px 1fr;gap:6px}
+.rv .rc>div>.n{font-size:26px}
+.rv .rc p{font-size:13.5px}
+.rv .facts{margin-top:10px!important;padding:7px 10px;font-size:11px;line-height:1.45}
+.rv .skuh{margin:10px 0 6px}
+.rv .skus{gap:6px}
+.rv .sku{padding:6px;gap:3px}
+.rv .sku .ph{aspect-ratio:auto;height:80px}
+.rv .sku button{padding:5px 0}
+.rv #shop{margin-top:10px!important;padding:11px}
+.rv .fine{margin-top:6px;font-size:9.5px;line-height:1.4}
+/* intro card: wider + shorter, no scroll */
+.stage{padding:14px 14px 14px}
+.stage .kicker{margin:0 0 6px;font-size:16px!important}
+#cw{max-width:100%}
+#cw .big{padding:3px}
+#cw .imgwrap{aspect-ratio:16/10}
+#cw .imgwrap img{object-position:50% 38%}
+#cw .panel{padding:9px 12px 10px}
+#cw .nm{font-size:18px}
+#cw .hp b{font-size:24px}
+#cw .boxes{margin-top:7px;gap:6px}
+#cw .box{min-height:0;padding:6px 9px}
+#cw .supp,#cw .cin{margin-top:7px;padding-top:7px}
+.stage .mact{margin-top:10px}
+/* game feel: worse meter, reactions, stages, card pack */
+.wm{margin:2px 0 14px}
+.wm .lab{display:flex;justify-content:space-between;font-size:11px;font-weight:900;margin-bottom:4px}
+.wm .bar{position:relative;height:14px;border-radius:8px;background:#e8efd6;overflow:hidden}
+.wm .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:linear-gradient(90deg,#b1d80e,#ffcf3f,#ff6a3d);transition:width .6s cubic-bezier(.2,1.3,.4,1)}
+.wm .bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.25)}}
+.stagechip{display:inline-flex;gap:6px;align-items:center;background:#b1d80e;border-radius:999px;padding:3px 10px;font-weight:900}
+.react{position:absolute!important;inset:0;z-index:20!important;display:grid;place-items:center;background:rgba(40,20,110,.45);backdrop-filter:blur(2px);animation:fadein .15s}
+.react .bub{background:#fff;color:#10291a;border-radius:22px;padding:18px 22px;text-align:center;max-width:78%;box-shadow:0 10px 0 rgba(0,0,0,.2);animation:boing .45s cubic-bezier(.2,1.6,.4,1)}
+.react .bub p{margin:0;font-size:20px;font-weight:900;line-height:1.35}
+.react .bub b{display:inline-block;margin-top:8px;font-size:14px;font-weight:900;border-radius:999px;padding:3px 12px}
+.react .bub b.up{background:#ff5d8f;color:#fff}.react .bub b.ok{background:#b1d80e;color:#10291a}
+@keyframes boing{from{transform:scale(.4) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes fadein{from{opacity:0}}
+.shake{animation:shk .35s}
+@keyframes shk{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.clear{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;flex:1;gap:10px}
+.clear .em{font-size:64px;line-height:1;animation:boing .5s cubic-bezier(.2,1.6,.4,1)}
+.clear h2{margin:0;font-size:34px;font-weight:900;letter-spacing:.5px}
+.clear .nx{font-size:14px;opacity:.9}
+.stars{display:flex;gap:6px;font-size:22px}
+.pack{position:absolute;inset:0;z-index:30;border-radius:24px;background:#ffffff;color:#10291a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;overflow:hidden;cursor:grab}
+.pack .p{position:relative;width:210px;height:300px;border-radius:18px;animation:pshake 1.2s ease-in-out infinite;box-shadow:0 0 40px 8px var(--glow)}
+.pack{touch-action:none;user-select:none;-webkit-user-select:none}
+.pack .body,.pack .cap{position:absolute;left:0;right:0;overflow:hidden}
+.pack .body{top:62px;bottom:0;border-radius:0 0 18px 18px;transition:transform .7s cubic-bezier(.5,0,.2,1),opacity .7s}
+.pack .cap{top:0;height:62px;border-radius:18px 18px 0 0;transform-origin:100% 100%;will-change:transform}
+.pack .cap::before{content:'';position:absolute;left:0;right:0;top:0;height:8px;z-index:2;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 5px,rgba(16,41,26,.18) 5px 10px)}
+.pack .cap.snap{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.pack .foil{position:absolute;left:0;right:0;height:300px;background:linear-gradient(135deg,#fff3b8,#ffcf3f 28%,#b1d80e 55%,#ffffff 72%,#ffcf3f);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#10291a;font-weight:900}
+.pack .body .foil{top:-62px}
+.pack .foil .q{font-size:90px;line-height:1;margin:0;padding:0;min-height:0}
+.pack .foil small{font-size:13px;letter-spacing:.1em}
+.pack .tear{position:absolute;left:-4%;right:-4%;top:62px;border-top:3px dashed rgba(16,41,26,.6);transition:opacity .2s}
+.pack .rip{position:absolute;left:0;top:60px;height:5px;width:0;border-radius:3px;background:#fff;box-shadow:0 0 12px 4px var(--glow),0 0 24px 8px #fff;z-index:3;pointer-events:none}
+.pack .arrow{position:absolute;left:-6px;top:44px;font-size:30px;z-index:4;pointer-events:none;animation:swipe 1.4s ease-in-out infinite;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+@keyframes swipe{0%{transform:translateX(0);opacity:0}15%{opacity:1}70%{transform:translateX(190px);opacity:1}100%{transform:translateX(210px);opacity:0}}
+.pack.drag .arrow,.pack.open .arrow{display:none}
+.pack.drag .p,.pack.open .p{animation:none}
+.pack.open .cap{transition:transform .6s cubic-bezier(.5,0,.2,1),opacity .6s;transform:translate(160px,-220px) rotate(35deg)!important;opacity:0}
+.pack.open .rip,.pack.open .tear{opacity:0}
+.pack.open .body{transform:translateY(130%) rotate(4deg);opacity:0;transition-delay:.15s}
+.pack.open .hint{opacity:0}
+.pack.nudge .p{animation:nudge .4s}
+@keyframes nudge{25%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+.pack .flash{position:absolute;inset:0;background:var(--glow);opacity:0;pointer-events:none}
+.pack.open .flash{animation:flash .7s .25s}
+@keyframes flash{30%{opacity:.85}}
+@keyframes pshake{0%,100%{transform:rotate(0)}10%{transform:rotate(-3deg)}20%{transform:rotate(3deg)}30%{transform:rotate(-2deg)}40%{transform:rotate(0)}}
+.pack .hint{font-size:16px;font-weight:900;transition:opacity .3s}
+.pack .rar{font-size:12px;opacity:.75}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* TCG-style card frame */
+.big.tcg{padding:7px;border-radius:16px;box-shadow:0 10px 24px rgba(16,41,26,.28),inset 0 0 0 1px rgba(255,255,255,.5)}
+.big.tcg.fr-r{background:linear-gradient(135deg,#eef0f3,#b9bec6 45%,#f4f5f7 60%,#a9afb8)}
+.big.tcg .inner{color:#1d1a10;border-radius:10px;padding:6px 7px 5px;background:#f6efd9}
+.big.tcg .face-r{background:linear-gradient(180deg,#f8f2de,#efe4c3)}
+.big.tcg .face-sr{background:linear-gradient(180deg,#fff2c2,#f6d77a)}
+.big.tcg .face-ssr{background:linear-gradient(160deg,#ffe3f1,#e6ddff 35%,#d9f6ff 65%,#efffd2)}
+.big.tcg .ttl{display:flex;align-items:center;gap:6px;padding:0 2px 5px}
+.big.tcg .ttl .tierb{position:static;box-shadow:0 1px 3px rgba(0,0,0,.25);font-size:10px;padding:1px 7px;border-radius:999px;flex-shrink:0}
+.big.tcg .ttl .nm{flex:1;min-width:0;font-size:19px;font-weight:900;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.big.tcg .ttl .hp{display:flex;align-items:baseline;gap:3px;text-align:right}
+.big.tcg .ttl .hp small{font-size:8px;font-weight:900;letter-spacing:.1em;color:#5c533a;display:inline}
+.big.tcg .ttl .hp b{font-size:24px;color:#c2410c;line-height:1}
+.big.tcg .imgwrap{border:3px solid #fff;border-radius:4px;box-shadow:0 0 0 2px #b9a874,inset 0 0 0 1px rgba(0,0,0,.2);overflow:hidden;margin:0 2px}
+.big.tcg.fr-sr .imgwrap{box-shadow:0 0 0 2px #c98a1c}
+.big.tcg.fr-ssr .imgwrap{box-shadow:0 0 0 2px #9f8bff}
+.big.tcg .strip{margin:5px 6px 0;font-size:8.5px;font-weight:700;letter-spacing:.04em;text-align:center;color:#3a3427;background:linear-gradient(90deg,#d5d8dd,#f5f6f8 50%,#d5d8dd);border-radius:2px;padding:2px 6px;transform:skewX(-12deg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.big.tcg .panel{padding:6px 4px 0}
+.big.tcg .atk{display:grid;grid-template-columns:auto 1fr;column-gap:7px;align-items:center}
+.big.tcg .atk .ico{grid-row:span 2;width:22px;height:22px;border-radius:50%;background:#10291a;color:#ffcf3f;display:grid;place-items:center;font-size:12px}
+.big.tcg .atk .an{font-size:14px;font-weight:900;line-height:1.2}
+.big.tcg .atk .ad{font-size:10px;line-height:1.3;color:#4a4430}
+.big.tcg .row3{display:grid;grid-template-columns:1fr 1.4fr;gap:6px;margin-top:6px;padding-top:5px;border-top:1px solid rgba(60,50,20,.25);font-size:10px;font-weight:700;line-height:1.3}
+.big.tcg .row3 i{font-style:normal;display:block;font-size:8px;letter-spacing:.1em;color:#6b6247;font-weight:900}
+.big.tcg .row3 span+span{border-left:1px solid rgba(60,50,20,.25);padding-left:6px}
+.big.tcg .cin{margin-top:6px;padding:6px 8px;border-top:0;border:1.5px dashed rgba(16,41,26,.45);border-radius:8px;background:rgba(255,255,255,.55)}
+.big.tcg .cprow .cd small{display:block;font-size:8px;letter-spacing:.08em;color:#6b6247;font-weight:900}
+.big.tcg .cprow .cd b{color:#0a6b35;font-size:18px}
+.big.tcg .cprow .cd span{opacity:.85}
+.big.tcg .cpy{background:#10291a;color:#ffcf3f}
+.big.tcg .foot{display:flex;justify-content:space-between;font-size:7.5px;font-weight:700;color:#6b6247;margin-top:5px;letter-spacing:.04em}
+#cw .big.tcg{padding:7px}
+#cw .big.tcg .panel{padding:6px 4px 0}
+.facts p small{display:block;margin-top:1px}
+
+/* taller TCG proportions + bigger type */
+#cw .big.tcg{aspect-ratio:63/88;display:flex;flex-direction:column}
+#cw .big.tcg .inner{flex:1;display:flex;flex-direction:column}
+#cw .big.tcg .panel{flex:1;display:flex;flex-direction:column;padding:8px 5px 0}
+#cw .big.tcg .imgwrap{aspect-ratio:16/10}
+#cw .big.tcg .ttl .nm{font-size:23px}
+#cw .big.tcg .ttl .tierb{font-size:11px;padding:2px 8px}
+#cw .big.tcg .ttl .hp small{font-size:9px}
+#cw .big.tcg .ttl .hp b{font-size:28px}
+#cw .big.tcg .strip{font-size:9.5px;padding:3px 6px;margin-top:6px}
+#cw .big.tcg .atk .ico{width:26px;height:26px;font-size:14px}
+#cw .big.tcg .atk .an{font-size:17px}
+#cw .big.tcg .atk .ad{font-size:12px}
+#cw .big.tcg .row3{font-size:12px;margin-top:6px;padding-top:6px;margin-bottom:7px}
+#cw .big.tcg .row3 i{font-size:9px}
+#cw .big.tcg .cin{margin-top:auto}
+#cw .big.tcg .cprow .cd small{font-size:9px}
+#cw .big.tcg .cprow .cd b{font-size:21px}
+#cw .big.tcg .cprow .cd span{font-size:11px}
+#cw .big.tcg .cpy{font-size:13px;padding:8px 13px}
+#cw .big.tcg .foot{font-size:8.5px;margin-top:6px}
+.rcoup{display:flex;align-items:center;gap:10px;margin-top:12px;padding:8px 10px 8px 12px;border:2px dashed #2a9d3a;border-radius:12px;background:#f3f8e6}
+.rcoup .rct{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.rcoup small{font-size:9px;font-weight:900;letter-spacing:.06em;color:#4b5a45}
+.rcoup b{font-size:18px;font-weight:900;letter-spacing:.08em;color:#0a6b35}
+.rcoup span span,.rcoup .rct>span{font-size:10.5px}
+.rcoup .cpy{background:#10291a;color:#ffcf3f;border:0;border-radius:10px;font-weight:900;font-size:13px;padding:8px 14px;cursor:pointer;flex-shrink:0}
+.rv .facts{margin-top:12px!important}
+.rv>*{flex-shrink:0}
+.rv .sku .ph{height:64px!important}
+.rv .skuh{margin:8px 0 5px!important}
+.rv .facts{margin-top:10px!important}
+.rcoup{margin-top:10px;padding:6px 8px 6px 12px}
+.rv .rc{gap:4px}
+.big.tcg .foot{align-items:center}
+.big.tcg .foot .lg{display:flex;align-items:center;gap:5px}
+.big.tcg .foot .lg img{height:11px;width:auto;display:block}
+#cw .big.tcg .foot .lg img{height:14px}
+.big.tcg .ttl .tlogo{height:18px;width:auto;flex-shrink:0;display:block}
+#cw .big.tcg .ttl .tlogo{height:22px}
+.big.tcg .atk{grid-template-columns:auto 1fr auto}
+.big.tcg .atk .hp{grid-row:1 / span 2;grid-column:3;display:flex;flex-direction:column;align-items:flex-end;line-height:1;padding-left:6px}
+.big.tcg .atk .hp small{font-size:8px;font-weight:900;letter-spacing:.1em;color:#5c533a}
+.big.tcg .atk .hp b{font-size:24px;font-weight:900;color:#c2410c}
+#cw .big.tcg .atk .hp small{font-size:9px}
+#cw .big.tcg .atk .hp b{font-size:30px}
+.big.tcg .atk .hp{margin-right:14px}
+#cw .big.tcg .atk .hp{margin-right:22px}
+.sku .ph{position:relative}
+.sku .ph img{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:contain}
+
+/* customer build: full-screen mobile game */
+html,body{background:#10291a}
+.wrap{display:block!important;max-width:480px;margin:0 auto;padding:0!important}
+.phone{border-radius:0!important;padding:0!important;box-shadow:none!important;position:static!important;max-width:none!important}
+.screen{border-radius:0!important;min-height:100vh;min-height:100dvh}
+.screen.res{height:100vh!important;height:100dvh!important;min-height:600px!important}
+</style>
+<div class="wrap">
+  <div class="phone" aria-label="你上年過得有幾 Worse？">
+    <div class="screen" id="s" aria-live="polite"></div>
+  </div>
+
+  </div>
+
+<script>
+const SHOP_URL='https://www.hktvmall.com/hktv/zh/main/search?q=:sales-volume-desc:category:AA13300000000:street:main:';
+const Q=[
+ {q:'2026 年你病咗幾多次？',s:'傷風喉嚨痛都計',l:'病咗幾多次',o:['0 病過','頂盡 1–2 次','公司 0 號病人😭','醫生變老友']},
+ {q:'有冇中過 COVID 或者流感？',s:'老實作答，冇人知',l:'COVID／流感',o:['兩樣都冇，新人類','中過一樣，體驗下','兩樣都中過...','中到變普通感冒']},
+ {q:'每星期做幾多次運動？',s:'行街唔計㗎',l:'運動',o:['準時去 gym 房打卡！','得閒先做下','返工、買餸行路算唔算？','最多睇電話郁下手指']},
+ {q:'平時幾點瞓？',s:'平日計',l:'瞓覺',o:['早睡早起 — 11 點就瞓','正常人 — 12 點係基本','報復式熬夜 — 1 點後','弱者先要瞓覺，通頂！😤']},
+ {q:'一日望屏幕幾耐？',s:'電腦＋手機＋打機',l:'屏幕時間',o:['忙到甩轆，少過 4 個鐘！','朝九晚六，8 個鐘收工！','睇足半日','機不離手']},
+ {q:'上年工作／讀書壓力有幾大？',s:'',l:'壓力',o:['壓力？咩嚟㗎？食得㗎？','有啲啦，放假叉返電','瞓覺都夢見教授/老闆','壓力山大，就快抖唔到氣🫠']},
+ {q:'食外賣或者出街食有幾密？',s:'',l:'外賣',o:['住家飯最好！！','睇心情啦，唔想煮就出街食','餐餐外賣😭','唔食飯，靠光合作用']},
+ {q:'你一星期飲幾多杯手搖／珍奶？',s:'',l:'手搖杯數',o:['0 杯：見字飲水','1–2 杯：生活很苦，但你要甜','一日一杯係基本吧','身體流住珍奶嘅血']},
+ {q:'手搖飲幾多分糖？',s:'',l:'手搖糖度',rev:true,o:['全糖螞蟻人','半糖一般人','3 分糖健康人','無糖極端養生人']},
+ {q:'你一日飲幾多杯咖啡？',s:'',l:'咖啡',o:['0 杯：日日自然有精神','1 杯：朝早的返工儀式感','2 杯：我好執著！我要飲兩杯！','3杯以上：咖啡因上癮']},
+ {q:'上年有冇定期食保健品？',s:'',l:'保健品',o:['日日準時食！藥箱都變首飾箱！','佛系食...','買咗當食咗','健康寶寶，無需要食']},
+ {q:'上年有冇做身體檢查？',s:'',l:'身體檢查',o:['定期 check～','得閒就 check','想 check 但一直冇去 check..','唔 check 就唔會有病✌🏻']}
+];
+const FACT=[
+ {k:'fit',t:'近 15% 港人（15 歲或以上）每日坐或者挨住 10 個鐘或以上。',src:'衞生署本地調查'},
+ {k:'diet',t:'72% 港人過去一個月有買外賣。',src:'香港民意研究所 2024 年調查'}
+];
+const SKU={
+ '維他命 C':['H0967001_S_SD4511413404133','DHC','維他命C 60日份 120粒','https://kanwy20.github.io/health-nynm/img/sku/vitc.jpg'],
+ '鋅':['H5096001_S_LDB31304','Jamieson','維他命C+鋅 咀嚼片','https://kanwy20.github.io/health-nynm/img/sku/zinc.jpg'],
+ '益生菌':['H5096001_S_10207644','Jamieson','純天然益生菌 100億 60粒','https://kanwy20.github.io/health-nynm/img/sku/prob.jpg'],
+ '關節保健':['H7353001_S_PC-0009-0127','Blackmores','關節靈 葡萄糖胺 1500mg','https://kanwy20.github.io/health-nynm/img/sku/joint.jpg'],
+ '鈣＋維他命 D':['H5927002_S_9311770592505','Swisse','Ultiboost 鈣+維生素D 150片','https://kanwy20.github.io/health-nynm/img/sku/cald.jpg'],
+ '奧米加 3':['H7627001_S_WNP-TO-900-200','Webber Naturals','三倍強效奧米茄3魚油','https://kanwy20.github.io/health-nynm/img/sku/fish.jpg'],
+ '魚油':['H7627001_S_WNP-TO-900-200','Webber Naturals','三倍強效奧米茄3魚油','https://kanwy20.github.io/health-nynm/img/sku/fish.jpg'],
+ '鎂':['H0967001_S_SD4511413403600','DHC','多種礦物（鐵鋅鎂）180粒','https://kanwy20.github.io/health-nynm/img/sku/mag.jpg'],
+ '睡眠支援':['U0102001_S_4710255450593','大研生醫','好睡眠 芝麻素GABA膠囊','https://kanwy20.github.io/health-nynm/img/sku/sleep.jpg'],
+ '維他命 B 群':['H0967001_S_SD4511413404164','DHC','維他命B雜 60日份 120粒','https://kanwy20.github.io/health-nynm/img/sku/bcx.jpg'],
+ '葉黃素':['H7153001_S_4987241140428','樂敦','V5 強目素 30粒','https://kanwy20.github.io/health-nynm/img/sku/lutein.jpg'],
+ '藍莓萃取':['H5096001_S_10207630','Jamieson','山桑子（歐洲藍莓）精華 60粒','https://kanwy20.github.io/health-nynm/img/sku/bilb.jpg'],
+ '綜合維他命':['H7153001_S_U_DHCMIXVITAMIN60DAYS_4126','DHC','綜合維他命 60日份','https://kanwy20.github.io/health-nynm/img/sku/multi.jpg'],
+ '膳食纖維':['H0888001_S_10137760','雀巢','纖維樂 纖維粉 便攜裝 30包','https://kanwy20.github.io/health-nynm/img/sku/fiber.jpg'],
+ '鉻':['H7627001_S_WNP-AC-000-120','Webber Naturals','有機蘋果醋＋鉻 120粒','https://kanwy20.github.io/health-nynm/img/sku/chrom.jpg'],
+ '茶胺酸':['B0830001_S_DWLTL1024','Double Wood','L-Theanine 茶胺酸 120粒','https://kanwy20.github.io/health-nynm/img/sku/thean.jpg']
+};
+const C={
+ imm:{n:'0號病人',en:'PATIENT ZERO',ty:'免疫屬',t:'sr',sk:['全場感染','轉季必中，office 傳染鏈由我開始'],wk:'抵抗力',c:['維他命 C','鋅','益生菌'],g:'少病啲'},
+ fit:{n:'久坐族',en:'DESK SITTER',ty:'久坐屬',t:'r',sk:['石化坐姿','坐足 10 粒鐘都唔郁'],wk:'彎腰同轉身',c:['關節保健','鈣＋維他命 D','奧米加 3'],g:'郁多啲'},
+ slp:{n:'捱夜貓頭鷹',en:'NIGHT OWL',ty:'熬夜屬',t:'sr',sk:['通頂無限','愈夜愈精神，天光先瞓'],wk:'朝頭早個鬧鐘',c:['鎂','睡眠支援','維他命 B 群'],g:'瞓好啲'},
+ eye:{n:'低頭族',en:'HEADS-DOWN TRIBE',ty:'屏幕屬',t:'r',sk:['屏幕吸魂','眼唔捨得離開個芒'],wk:'室外太陽光',c:['葉黃素','藍莓萃取','魚油'],g:'精神啲'},
+ str:{n:'超級社畜',en:'SUPER OFFICE DRONE',ty:'通勤屬',t:'sr',sk:['逼車抗性','逼爆車廂都面不改容'],wk:'公司信息',c:['維他命 B 群','鎂','魚油'],g:'精神啲'},
+ diet:{n:'外賣之鬼',en:'TAKEAWAY GHOST',ty:'外賣屬',t:'r',sk:['一鍵召喚','肚餓即 call 外賣，蔬菜防禦零'],wk:'蔬菜（稀有遭遇）',c:['綜合維他命','益生菌','膳食纖維'],g:'少病啲'},
+ boba:{n:'手搖螞蟻人',en:'BOBA ANT',ty:'糖分屬',t:'sr',sk:['糖分充能','一杯珍奶即刻回血'],wk:'清水',c:['維他命 B 群','鉻','膳食纖維'],g:'精神啲'},
+ coffee:{n:'咖啡奴',en:'COFFEE ADDICT',ty:'咖啡因屬',t:'sr',sk:['咖啡因暴走','灌咖啡進入狂暴狀態'],wk:'冇咖啡就運作唔到',c:['鎂','維他命 B 群','茶胺酸'],g:'瞓好啲'},
+ hab:{n:'偽養生倉鼠',en:'FAKE-WELLNESS HAMSTER',ty:'佛系囤積屬',t:'r',sk:['囤貨成癮','買到成櫃但食剩幾粒'],wk:'行動力有點低',c:['綜合維他命','益生菌','鈣＋維他命 D'],g:'少病啲'},
+ ok:{n:'健康寶寶',en:'HEALTH BABY',ty:'養生屬',t:'ssr',sk:['養生結界','作息飲食完美，病菌埋唔到身'],wk:'打贏99%香港人啦',c:['綜合維他命','魚油','益生菌'],g:'少病啲'}
+};
+const TN={r:'R',sr:'SR',ssr:'SSR'};
+const PAL=[{bg:'#ffffff',ink:'#10291a',ac:'#2a9d3a'}];
+const CH=[{n:'身體',e:'🤒',to:2},{n:'作息',e:'🌙',to:5},{n:'飲食',e:'🍜',to:9},{n:'保健',e:'💊',to:11}];
+const chOf=j=>CH.findIndex(c=>j<=c.to);
+const scoreOf=(j,k)=>Q[j].rev?3-k:k;
+const worseSoFar=n=>Math.round(ans.slice(0,n).reduce((a,k,j)=>a+scoreOf(j,k),0)/(Q.length*3)*100);
+const QIMG=['imm','imm','fit','slp','eye','str','diet','boba','boba','coffee','hab','hab'];
+const nb=t=>esc(t).replace(/(\$?\d+(?:\.\d+)?(?:\s*[–-]\s*\d+)?(?:\s*%)?)(?!\d|\s*(?:號|分糖))/g,'<strong class="n">$1</strong>');
+function deco(ink){const c=ink==='#fff'?'rgba(255,255,255,.22)':'rgba(177,216,14,.45)';return `<div class="deco" aria-hidden="true"><svg width="100%" height="100%" viewBox="0 0 360 720" preserveAspectRatio="xMidYMid slice" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round"><circle cx="330" cy="640" r="90"/><circle cx="30" cy="250" r="26" fill="${c}" stroke="none"/><path d="M-10 520c40-30 70 30 110 0s70 30 110 0"/><path d="M300 330l8 18 18 8-18 8-8 18-8-18-18-8 18-8z" fill="${c}" stroke="none"/><path d="M60 660l6 13 13 6-13 6-6 13-6-13-13-6 13-6z" fill="${c}" stroke="none"/><rect x="250" y="150" width="34" height="34" rx="6" transform="rotate(20 267 167)"/></svg></div>`}
+function paint(p){S.classList.add('bright');S.style.background=p.bg;S.style.color=p.ink;S.style.setProperty('--accent',p.ac)}
+function unpaint(){S.classList.remove('bright');S.style.background='';S.style.color='';S.style.removeProperty('--accent')}
+const GOALS={'少病啲':['維他命 C＋鋅','益生菌'],'瞓好啲':['鎂','睡眠支援'],'郁多啲':['關節保健','運動營養'],'精神啲':['維他命 B 群','輔酶 Q10']};
+const DIMS={imm:[0,1],fit:[2],slp:[3],eye:[4],str:[5],diet:[6],boba:[7,8],coffee:[9],hab:[10,11]};
+const PRI=['imm','fit','slp','eye','str','diet','boba','coffee','hab'];
+
+let i=-1,ans=[],goal=null,res=null,shareBlob=null,shareUrl=null;
+const S=document.getElementById('s');
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function toast(t){const e=S.querySelector('.toast');if(!e)return;e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800)}
+
+function start(){clearTimeout(typeof introTimer!=='undefined'?introTimer:0);S.classList.remove('res');const p={bg:'#ffffff',ink:'#10291a',ac:'#2a9d3a'};paint(p);S.innerHTML=`${deco(p.ink)}<div class="top"><span>@hktvmall_health</span><span>1/1 限定</span></div>
+ <span class="tag" style="align-self:flex-start;background:#b1d80e;color:#10291a">新的一年，新的我</span>
+ <h1 class="t" style="margin-top:16px">你 <strong class="n">2026</strong> 年<br>過得有幾 <em style="color:#2a9d3a">Worse</em>？</h1>
+ <div class="collage" aria-hidden="true">
+  <img src="https://kanwy20.github.io/health-nynm/img/coffee.jpg" alt="" style="left:2%;top:18px;transform:rotate(-10deg)">
+  <img src="https://kanwy20.github.io/health-nynm/img/boba.jpg" alt="" style="left:34%;top:0;transform:rotate(4deg);z-index:2;animation-delay:.4s">
+  <img src="https://kanwy20.github.io/health-nynm/img/slp.jpg" alt="" style="right:2%;top:24px;transform:rotate(11deg);animation-delay:.8s">
+  <img src="https://kanwy20.github.io/health-nynm/img/eye.jpg" alt="" style="left:16%;top:120px;transform:rotate(6deg);z-index:3;animation-delay:1.2s">
+  <img src="https://kanwy20.github.io/health-nynm/img/diet.jpg" alt="" style="right:12%;top:122px;transform:rotate(-7deg);z-index:2;animation-delay:1.6s">
+ </div>
+ <p class="lede"><strong class="n">12</strong> 條問題回顧你上年嘅生活，抽出你嘅健康人格卡！</p>
+ <div class="stack"><button class="btn" id="go" style="background:#b1d80e;color:#10291a;box-shadow:0 5px 0 #7fa00a">開始回顧 →</button></div><div class="toast"></div>`;
+ document.getElementById('go').onclick=()=>{i=0;ans=[];goal=null;ask()}}
+
+function ask(){const x=Q[i],p=PAL[i%PAL.length],c=chOf(i),ch=CH[c];paint(p);const w0=worseSoFar(i);
+ S.innerHTML=`${deco(p.ink)}<img class="qimg" src="https://kanwy20.github.io/health-nynm/img/${QIMG[i]}.jpg" alt=""><div class="top"><span class="stagechip">STAGE ${c+1} · ${ch.e} ${ch.n}</span><span>${i+1}/${Q.length}${i>0?' · <a href="#" id="back">上一題</a>':''}</span></div>
+ <div class="wm"><div class="lab"><span>WORSE 指數</span><span id="wmv">${w0}</span></div><div class="bar"><i id="wmb" style="width:${w0}%"></i></div></div>
+ <div class="q">${esc(x.q)}</div><div class="qs">${esc(x.s)}</div>
+ <div class="opts">${x.o.map((o,k)=>`<button class="opt" data-k="${k}"><b>${'ABCD'[k]}</b><span>${nb(o)}</span></button>`).join('')}</div><div class="toast"></div>`;
+ let busy=false;
+ S.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(busy)return;busy=true;const k=+b.dataset.k;ans[i]=k;
+  b.classList.add('picked');const d=scoreOf(i,k),w1=worseSoFar(i+1);
+  document.getElementById('wmb').style.width=w1+'%';const v=document.getElementById('wmv');v.textContent=w1;v.classList.add('bump');
+  setTimeout(()=>{const last=i===Q.length-1;i++;last?result():ask()},450)});
+ const bk=document.getElementById('back');if(bk)bk.onclick=e=>{e.preventDefault();i--;ask()};
+ S.querySelector('.opt').focus()}
+
+function calc(){
+ const sc=ans.map((k,j)=>Q[j].rev?3-k:k),total=sc.reduce((a,b)=>a+b,0),worse=Math.round(total/(Q.length*3)*100);
+ const avg=k=>DIMS[k].reduce((a,j)=>a+sc[j],0)/(DIMS[k].length*3);
+ let key;
+ if(worse<22)key='ok';
+ else{let bv=-1;PRI.forEach(k=>{const r=avg(k);if(r>bv){bv=r;key=k}})}
+ const order=sc.map((v,j)=>[v,j]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).slice(0,3);
+ const recap=order.map(([v,j])=>`${Q[j].l}：${Q[j].o[ans[j]]}`);
+ return{worse,key,recap}}
+
+function bigCard(p,w){const no=String(Object.keys(C).indexOf(res.key)+1).padStart(2,'0');return `<div class="big tcg fr-${p.t}"><div class="inner face-${p.t}">
+ <div class="ttl"><span class="tierb tb-${p.t}">${TN[p.t]}</span><span class="nm">${esc(p.n)}</span><img class="tlogo" src="https://kanwy20.github.io/health-nynm/img/hktv_logo.png" alt="HKTVmall"></div>
+ <div class="imgwrap"><img src="https://kanwy20.github.io/health-nynm/img/${res.key}.jpg" alt="${esc(p.n)}"></div>
+ <div class="strip">NO.${no}　${esc(p.en)}　·　${esc(p.ty)}</div>
+ <div class="panel">
+ <div class="atk"><span class="ico" aria-hidden="true">★</span><span class="an">${esc(p.sk[0])}</span><span class="ad">${esc(p.sk[1])}</span><span class="hp"><small>WORSE</small><b>${w}</b></span></div>
+ <div class="row3"><span><i>弱點</i>${esc(p.wk)}</span><span><i>補給</i>${p.c.map(esc).join('・')}</span></div>
+ <div class="cin"><div class="cprow"><span class="cd"><small>新客優惠碼</small><b>NEWME40</b><span>保健品滿 <strong class="n">$200</strong> 減 <strong class="n">$40</strong>・過去 12 個月冇買過保健品</span></span><button class="cpy" data-code="NEWME40" aria-label="複製優惠碼 NEWME40">複製</button></div></div>
+ <div class="foot"><span>HKTVmall HEALTH · 新的一年，新的我</span><span>${no}/10</span></div>
+ </div></div></div>`}
+
+let introTimer=null;
+function result(){unpaint();clearTimeout(introTimer);res=calc();const p=C[res.key];goal=p.g;shareBlob=null;if(shareUrl){URL.revokeObjectURL(shareUrl);shareUrl=null}
+ S.classList.add('res');
+ const facts=[...FACT].sort((a,b)=>(b.k===res.key)-(a.k===res.key)).slice(0,2);
+ S.innerHTML=`<div class="rv" id="rv">
+  <div class="top"><span>你嘅 2026 回顧</span><a href="#" class="again">再玩一次</a></div>
+  <div class="rhead">
+   <div class="h2w" style="white-space:nowrap">你嘅 2026</div>
+   <div style="font-size:13px;font-weight:700">慘過 <strong class="n" style="font-size:18px">${res.worse}%</strong> 香港人</div>
+   <button class="mini fr-${p.t}" id="mini" aria-label="睇返你嘅人格卡：${esc(p.n)}"><span class="in"><img src="https://kanwy20.github.io/health-nynm/img/${res.key}.jpg" alt=""><span class="mn">${esc(p.n)}</span><span class="mt">撳我睇卡 ›</span></span><span class="tierb tb-${p.t}">${TN[p.t]}</span></button>
+  </div>
+  <div class="rc">${res.recap.map((r,k)=>{const [l,...a]=r.split('：');return `<div><span class="n">0${k+1}</span><span><small>${esc(l)}</small><p>${nb(a.join('：'))}</p></span></div>`}).join('')}</div>
+  <div class="facts" style="background:#10291a;color:#e8f6b8;border:0;margin-top:16px"><b>你知唔知？</b>${facts.map(f=>`<p>${nb(f.t)}<small style="color:#a9b78a">（${esc(f.src)}）</small></p>`).join('')}</div>
+  <div class="rcoup"><span class="rct"><small>新客優惠碼</small><b>NEWME40</b><span>保健品滿 <strong class="n">$200</strong> 減 <strong class="n">$40</strong></span></span><button class="cpy" data-code="NEWME40" aria-label="複製優惠碼 NEWME40">複製</button></div>
+  <div class="skuh">${esc(p.n)}推介</div>
+  <div class="skus">${p.c.map(c=>{const k=SKU[c]||['','HKTVmall',c,'💊'];return `<a class="sku" href="https://www.hktvmall.com/p/${k[0]}" target="_blank" rel="noopener"><div class="ph"><img src="${k[3]}" alt="${esc(k[1]+' '+k[2])}" loading="lazy"></div><span class="ing">${esc(c)}</span><span class="br">${esc(k[1])}</span><span class="nm2">${esc(k[2])}</span><span class="addc">睇產品 ›</span></a>`}).join('')}</div>
+  <button class="btn dark small" id="shop" style="margin-top:8px;display:block;width:100%;box-sizing:border-box">去 HKTVmall 睇更多推介</button>
+  <p class="fine" style="color:#3e4a20">結果只供娛樂及一般參考，唔構成醫療建議。保健品唔可以代替均衡飲食同醫生診治；如身體不適，請諮詢醫生。</p>
+ </div>
+ <div class="stage" id="stage" role="dialog" aria-label="你嘅人格卡">${deco('#10291a')}
+  <button class="sclose" id="sclose" hidden>關閉 ✕</button>
+  <button class="skip" id="skip">睇你嘅 2026 ›<i></i></button>
+  <div class="kicker" style="font-size:18px;font-weight:900;opacity:1">你嘅 <strong class="n">2026</strong> 人格卡係……</div>
+  <div id="cw">${bigCard(p,res.worse)}</div>
+  <div class="mact"><button class="btn small" id="save">分享到 IG Story／儲存圖片</button></div>
+  <div class="preview" id="pv" hidden></div>
+ </div>
+ <div class="toast"></div>`;
+ const stage=document.getElementById('stage'),cw=document.getElementById('cw'),mini=document.getElementById('mini'),skip=document.getElementById('skip'),sclose=document.getElementById('sclose');
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let shrunk=false;
+ const done=()=>{stage.hidden=true;stage.classList.remove('shrinking');cw.style.transform='';mini.style.visibility='';shrunk=true};
+ const shrink=()=>{clearTimeout(introTimer);if(stage.hidden)return;
+  stage.scrollTop=0;mini.style.visibility='hidden';
+  if(reduce){done();return}
+  const t=mini.getBoundingClientRect(),c=cw.getBoundingClientRect();
+  stage.classList.add('shrinking');
+  requestAnimationFrame(()=>{cw.style.transform=`translate(${t.left-c.left}px,${t.top-c.top}px) scale(${t.width/c.width})`});
+  let fin=false;const end=()=>{if(fin)return;fin=true;done()};
+  cw.addEventListener('transitionend',end,{once:true});setTimeout(end,900)};
+ const expand=()=>{stage.hidden=false;stage.scrollTop=0;skip.hidden=true;sclose.hidden=false;sclose.focus()};
+ const pk=document.createElement('div');pk.className='pack';pk.style.setProperty('--glow',{r:'#e9dfc4',sr:'#f5c24a',ssr:'#ffffff'}[p.t]);
+ pk.setAttribute('role','button');pk.tabIndex=0;pk.setAttribute('aria-label','向右掃撕開你嘅人格卡包（或按 Enter）');
+ pk.innerHTML=`<div class="flash"></div><div class="rar">✨ 你嘅 2026 人格卡包 ✨</div><div class="p"><div class="body"><div class="foil"><div class="q">?</div><small>HKTVMALL HEALTH</small></div></div><div class="cap"><div class="foil"><div class="q">?</div><small>HKTVMALL HEALTH</small></div></div><div class="tear"></div><div class="rip"></div><div class="arrow">👉</div></div><div class="hint">沿虛線向右掃，撕開卡包！</div>`;
+ S.appendChild(pk);skip.querySelector('i').style.animationPlayState='paused';
+ let opened=false;const openPack=()=>{if(opened)return;opened=true;pk.classList.add('open');
+  try{navigator.vibrate&&navigator.vibrate(p.t==='ssr'?[60,40,60,40,120]:60)}catch(e){}
+  setTimeout(()=>{pk.remove();cw.querySelector('.big').style.animation='none';void cw.offsetWidth;cw.querySelector('.big').style.animation='';skip.querySelector('i').style.animationPlayState='running';introTimer=setTimeout(shrink,5000)},reduce?0:950)};
+ const cap=pk.querySelector('.cap'),rip=pk.querySelector('.rip'),pp=pk.querySelector('.p');let sx=null,prog=0,buzz=0;
+ const setP=v=>{prog=Math.max(0,Math.min(1,v));cap.style.transform=`rotate(${-prog*14}deg) translateY(${-prog*8}px)`;rip.style.width=(prog*100)+'%';
+  const b=Math.floor(prog*6);if(b>buzz){buzz=b;try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}};
+ pk.addEventListener('pointerdown',e=>{if(opened)return;sx=e.clientX;cap.classList.remove('snap');pk.classList.add('drag');try{pk.setPointerCapture(e.pointerId)}catch(_){}});
+ pk.addEventListener('pointermove',e=>{if(sx===null||opened)return;setP((e.clientX-sx)/(pp.offsetWidth*.85))});
+ const up=()=>{if(sx===null)return;const moved=prog;sx=null;
+  if(prog>=.6){setP(1);openPack()}else{if(moved<.05){pk.classList.remove('nudge');void pk.offsetWidth;pk.classList.add('nudge')}cap.classList.add('snap');buzz=0;setP(0);pk.classList.remove('drag')}};
+ pk.addEventListener('pointerup',up);pk.addEventListener('pointercancel',up);pk.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPack()}};setTimeout(()=>pk.focus(),50);
+ skip.onclick=shrink;
+ sclose.onclick=()=>{stage.hidden=true;mini.focus()};
+ stage.addEventListener('keydown',e=>{if(e.key==='Escape'&&shrunk){stage.hidden=true;mini.focus()}});
+ mini.onclick=expand;
+ S.querySelectorAll('.again').forEach(a=>a.onclick=e=>{e.preventDefault();clearTimeout(introTimer);S.classList.remove('res');start()});
+ document.getElementById('shop').onclick=()=>{window.open(SHOP_URL,'_blank','noopener')};
+ 
+ S.querySelectorAll('.cpy').forEach(b=>b.onclick=async()=>{clearTimeout(introTimer);
+   try{await navigator.clipboard.writeText(b.dataset.code);b.textContent='已複製 ✓';toast(`已複製優惠碼 ${b.dataset.code}`);setTimeout(()=>b.textContent='複製',1800)}
+   catch(e){toast('複製唔到，請長按優惠碼複製')}});
+ document.getElementById('save').onclick=()=>{clearTimeout(introTimer);skip.querySelector('i')&&skip.querySelector('i').remove();shareCard()};
+}
+
+function shareText(){const p=C[res.key];return `我 2026 年嘅 Worse 指數係 ${res.worse}，抽中「${p.n}」${TN[p.t]} 卡！2027 目標：${goal}。你又係邊款？ @hktvmall_health #NewYearNewMe2027 #你上年過得有幾Worse`}
+
+/* ---------- 1080×1920 share image ---------- */
+function rr(x,c,y,w,h,r){x.beginPath();x.moveTo(c+r,y);x.arcTo(c+w,y,c+w,y+h,r);x.arcTo(c+w,y+h,c,y+h,r);x.arcTo(c,y+h,c,y,r);x.arcTo(c,y,c+w,y,r);x.closePath()}
+function tierFill(x,t,X,Y,W,H){
+ if(t==='r')return '#e9dfc4';
+ const g=x.createLinearGradient(X,Y,X+W,Y+H);
+ if(t==='sr'){g.addColorStop(0,'#f7cd57');g.addColorStop(1,'#c98a1c')}
+ else['#ff9fd0','#9f8bff','#6fe0ff','#b6ff8a','#ffd25e'].forEach((c,k)=>g.addColorStop(k/4,c));
+ return g}
+function wrap(x,text,X,Y,maxW,lh,maxLines){let line='',lines=[];for(const ch of text){const t=line+ch;if(x.measureText(t).width>maxW&&line){lines.push(line);line=ch}else line=t}if(line)lines.push(line);lines=lines.slice(0,maxLines);lines.forEach((l,k)=>x.fillText(l,X,Y+k*lh));return lines.length}
+function loadImg(src){return new Promise((ok,no)=>{const im=new Image();im.crossOrigin="anonymous";im.onload=()=>ok(im);im.onerror=no;im.src=src})}
+
+async function makeImage(){
+ const p=C[res.key],F='"Noto Sans HK",sans-serif';
+ try{await Promise.all(['400','700','900'].map(w=>document.fonts.load(`${w} 40px "Noto Sans HK"`,'你係邊款')))}catch(e){}
+ const im=await loadImg(`https://kanwy20.github.io/health-nynm/img/${res.key}.jpg`);
+ const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const x=cv.getContext('2d');
+ x.fillStyle='#ffffff';x.fillRect(0,0,1080,1920);
+ x.fillStyle='#2a9d3a';x.font=`700 34px ${F}`;x.textBaseline='alphabetic';x.fillText('我嘅 2026 人格卡',90,140);
+ x.textAlign='right';x.font=`500 30px ${F}`;x.fillText('@hktvmall_health',990,140);x.textAlign='left';
+ // card frame
+ const CX=90,CY=175,CW=900,CH=1445;
+ x.fillStyle=tierFill(x,p.t,CX,CY,CW,CH);rr(x,CX,CY,CW,CH,52);x.fill();
+ x.fillStyle='#10291a';rr(x,CX+10,CY+10,CW-20,CH-20,44);x.fill();
+ // image
+ x.save();rr(x,CX+10,CY+10,CW-20,CW-20,44);x.clip();x.drawImage(im,CX+10,CY+10,CW-20,CW-20);x.restore();
+ // tier badge
+ x.font=`900 40px ${F}`;const tl=TN[p.t],tw=x.measureText(tl).width+44;
+ x.fillStyle=tierFill(x,p.t,CX+CW-40-tw,CY+40,tw,60);rr(x,CX+CW-40-tw,CY+40,tw,60,14);x.fill();
+ x.fillStyle=p.t==='r'?'#3a3220':'#241a06';x.fillText(tl,CX+CW-40-tw+22,CY+86);
+ // name / worse
+ const PY=CY+CW;
+ x.fillStyle='#f4f6fb';x.font=`900 92px ${F}`;x.fillText(p.n,CX+46,PY+100);
+ x.fillStyle='#9aa3b8';x.font=`500 26px ${F}`;x.fillText(p.en,CX+48,PY+146);
+ x.font=`700 28px ${F}`;const tyw=x.measureText(p.ty).width+40;x.fillStyle='#1d4a2e';rr(x,CX+46,PY+168,tyw,50,25);x.fill();
+ x.fillStyle='#f4f6fb';x.fillText(p.ty,CX+66,PY+203);
+ x.textAlign='right';x.fillStyle='#9aa3b8';x.font=`700 24px ${F}`;x.fillText('W O R S E',CX+CW-46,PY+50);
+ x.fillStyle='#ffd25e';x.font=`900 120px ${F}`;x.fillText(String(res.worse),CX+CW-46,PY+160);x.textAlign='left';
+ // boxes
+ const BY=PY+240,BW=(CW-92-20)/2,BH=170;
+ [[0,'技能','#ffd98a'],[1,'弱點','#ff8fb0']].forEach(([k,lab,col])=>{const bx=CX+46+k*(BW+20);
+  x.fillStyle='rgba(0,0,0,0.3)';rr(x,bx,BY,BW,BH,22);x.fill();x.strokeStyle='rgba(255,255,255,0.12)';x.lineWidth=2;x.stroke();
+  x.fillStyle=col;x.font=`900 24px ${F}`;x.fillText(lab,bx+24,BY+44);
+  x.fillStyle='#f4f6fb';x.font=`900 36px ${F}`;
+  if(k===0){x.fillText(p.sk[0],bx+24,BY+92);x.fillStyle='#c3c9da';x.font=`400 24px ${F}`;wrap(x,p.sk[1],bx+24,BY+130,BW-48,32,2)}
+  else wrap(x,p.wk,bx+24,BY+92,BW-48,46,2)});
+ // chips
+ let chx=CX+46;const chy=BY+BH+30;x.font=`500 28px ${F}`;
+ p.c.forEach(c=>{const w=x.measureText(c).width+44;x.fillStyle='rgba(177,216,14,0.18)';rr(x,chx,chy,w,54,27);x.fill();x.strokeStyle='rgba(177,216,14,0.5)';x.stroke();x.fillStyle='#d6f86a';x.fillText(c,chx+22,chy+37);chx+=w+14});
+ // footer
+ x.fillStyle='#10291a';x.font=`900 56px ${F}`;x.textAlign='center';x.fillText('你又係邊款？',540,1700);
+ x.fillStyle='#2a9d3a';x.font=`500 30px ${F}`;x.fillText('HKTVmall 保健品 · #NewYearNewMe2027',540,1752);x.textAlign='left';
+ return new Promise(ok=>cv.toBlob(ok,'image/png'))}
+
+async function shareCard(){
+ const btn=document.getElementById('save');btn.disabled=true;const old=btn.textContent;btn.textContent='生成緊圖片…';
+ try{
+  if(!shareBlob)shareBlob=await makeImage();
+  const fname=`worse-card-${res.key}.png`;
+  let done=false;
+  // 1) 系統分享（正式 app／瀏覽器支援時會直接開分享選單，可揀 IG）
+  try{const file=new File([shareBlob],fname,{type:'image/png'});
+   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:shareText()});done=true;toast('已開分享選單')}}catch(e){if(e&&e.name==='AbortError')done=true}
+  // 2) 儲存圖片（iOS Claude app 會開分享選單）
+  if(!done){try{const dl=await window.claude?.use?.('downloads');
+   if(dl){await dl.save({filename:fname,data:shareBlob});done=true;toast('已儲存圖片，可以上載去 IG Story')}}catch(e){if(e&&e.code==='declined')done=true}}
+  // 3) 顯示圖片，長按儲存
+  showPreview(!done);
+ }catch(e){toast('生成唔到圖片，請再試')}
+ btn.disabled=false;btn.textContent=old}
+
+function showPreview(hint){const pv=document.getElementById('pv');if(!shareUrl)shareUrl=URL.createObjectURL(shareBlob);
+ pv.innerHTML=`<img alt="你嘅人格卡分享圖" src="${shareUrl}"><p>${hint?'長按圖片儲存，再上載去 IG Story':'分享圖預覽'}<br>記得 tag @hktvmall_health</p>`;pv.hidden=false;
+ pv.scrollIntoView({block:'nearest'})}
+
+start();
+</script>
+<script>
+// customer build: page background follows the game screen colour
+(function(){const s=document.getElementById('s');const sync=()=>{const bg=getComputedStyle(s).backgroundColor;document.documentElement.style.background=bg;document.body.style.background=bg;const p=document.querySelector('.phone');if(p)p.style.background=bg};new MutationObserver(sync).observe(s,{attributes:true,attributeFilter:['style','class']});sync()})();
+</script>
