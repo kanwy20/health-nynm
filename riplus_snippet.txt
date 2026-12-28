@@ -502,7 +502,7 @@ function bigCard(p,w){const no=String(Object.keys(C).indexOf(res.key)+1).padStar
  <div class="panel">
  <div class="atk"><span class="ico" aria-hidden="true">★</span><span class="an">${esc(p.sk[0])}</span><span class="ad">${esc(p.sk[1])}</span><span class="hp"><small>WORSE</small><b>${w}</b></span></div>
  <div class="row3"><span><i>弱點</i>${esc(p.wk)}</span><span><i>補給</i>${p.c.map(esc).join('・')}</span></div>
- <div class="cin"><div class="cprow"><span class="cd"><small>新客優惠碼</small><b>NEWME40</b><span>保健品滿 <strong class="n">$200</strong> 減 <strong class="n">$40</strong>・過去 12 個月冇買過保健品</span></span><button class="cpy" data-code="NEWME40" aria-label="複製優惠碼 NEWME40">複製</button></div></div>
+ <div class="cin"><div class="cprow"><span class="cd"><small>新客優惠碼</small><b>NYNM2027</b><span>保健品滿 <strong class="n">$200</strong> 減 <strong class="n">$40</strong>・過去 12 個月冇買過保健品</span></span><button class="cpy" data-code="NYNM2027" aria-label="複製優惠碼 NYNM2027">複製</button></div></div>
  <div class="foot"><span>HKTVmall HEALTH · 新的一年，新的我</span><span>${no}/10</span></div>
  </div></div></div>`}
 
@@ -519,7 +519,7 @@ function result(){unpaint();clearTimeout(introTimer);res=calc();const p=C[res.ke
   </div>
   <div class="rc">${res.recap.map((r,k)=>{const [l,...a]=r.split('：');return `<div><span class="n">0${k+1}</span><span><small>${esc(l)}</small><p>${nb(a.join('：'))}</p></span></div>`}).join('')}</div>
   <div class="facts" style="background:#10291a;color:#e8f6b8;border:0;margin-top:16px"><b>你知唔知？</b>${facts.map(f=>`<p>${nb(f.t)}<small style="color:#a9b78a">（${esc(f.src)}）</small></p>`).join('')}</div>
-  <div class="rcoup"><span class="rct"><small>新客優惠碼</small><b>NEWME40</b><span>保健品滿 <strong class="n">$200</strong> 減 <strong class="n">$40</strong></span></span><button class="cpy" data-code="NEWME40" aria-label="複製優惠碼 NEWME40">複製</button></div>
+  <div class="rcoup"><span class="rct"><small>新客優惠碼</small><b>NYNM2027</b><span>保健品滿 <strong class="n">$200</strong> 減 <strong class="n">$40</strong></span></span><button class="cpy" data-code="NYNM2027" aria-label="複製優惠碼 NYNM2027">複製</button></div>
   <div class="skuh">${esc(p.n)}推介</div>
   <div class="skus">${p.c.map(c=>{const k=SKU[c]||['','HKTVmall',c,'💊'];return `<a class="sku" href="https://www.hktvmall.com/p/${k[0]}" target="_blank" rel="noopener"><div class="ph"><img src="${k[3]}" alt="${esc(k[1]+' '+k[2])}" loading="lazy"></div><span class="ing">${esc(c)}</span><span class="br">${esc(k[1])}</span><span class="nm2">${esc(k[2])}</span><span class="addc">睇產品 ›</span></a>`}).join('')}</div>
   <button class="btn dark small" id="shop" style="margin-top:8px;display:block;width:100%;box-sizing:border-box">去 HKTVmall 睇更多推介</button>
