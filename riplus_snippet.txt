@@ -380,6 +380,8 @@ html,body{background:#10291a}
 .phone{border-radius:0!important;padding:0!important;box-shadow:none!important;position:static!important;max-width:none!important}
 .screen{border-radius:0!important;min-height:100vh;min-height:100dvh}
 .screen.res{height:100vh!important;height:100dvh!important;min-height:600px!important}
+.screen.res{background:#ffffff!important}
+.rv,.stage,.pack,.pages{border-radius:0!important}
 </style>
 <div class="wrap">
   <div class="phone" aria-label="你上年過得有幾 Worse？">
